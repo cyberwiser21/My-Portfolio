@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+import Reveal from '../components/Reveal';
+import SpotlightCard from '../components/SpotlightCard';
+import Toast from '../components/Toast';
 import { useSEO } from '../hooks/useSEO';
 import { personalInfo } from '../data/portfolioData';
 
@@ -74,10 +77,21 @@ export default function Contact() {
     }
   };
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(personalInfo.email);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = personalInfo.email;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    setTimeout(() => setCopied(false), 2600);
   };
 
   const handleSubmit = async (e) => {
@@ -138,7 +152,9 @@ export default function Contact() {
   };
 
   return (
-    <div className="page-container contact-page">
+    <div className="page-container contact-page animate-fade-in">
+      <Toast visible={copied} message={`Copied ${personalInfo.email} to clipboard!`} />
+
       <div className="container">
         <div className="section-header">
           <span className="badge">Get in Touch</span>
@@ -148,15 +164,16 @@ export default function Contact() {
           </p>
         </div>
 
-        <div 
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '3.5rem',
-            maxWidth: '1050px',
-            margin: '0 auto'
-          }}
-        >
+        <Reveal>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+              gap: '3rem',
+              maxWidth: '1080px',
+              margin: '0 auto'
+            }}
+          >
           {/* Contact Details & Direct Connect */}
           <div>
             <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 1.85rem)', fontWeight: 800, marginBottom: '1rem', color: 'var(--text-primary)', letterSpacing: '-0.02em' }}>
@@ -168,13 +185,13 @@ export default function Contact() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginBottom: '2.5rem' }}>
               {/* Email Card with Copy Feature */}
-              <div 
-                className="glass-card"
-                style={{ 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  gap: '1.25rem',
-                  padding: '1.35rem'
+              <SpotlightCard
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '1.15rem',
+                  padding: '1.35rem',
+                  flexWrap: 'wrap'
                 }}
               >
                 <div 
@@ -204,23 +221,23 @@ export default function Contact() {
                     {personalInfo.email}
                   </a>
                 </div>
-                <button 
+                <button
+                  type="button"
                   onClick={handleCopyEmail}
                   className="btn btn-secondary"
-                  style={{ padding: '0.45rem 0.85rem', fontSize: '0.75rem', flexShrink: 0 }}
+                  style={{ padding: '0.45rem 0.9rem', fontSize: '0.78rem', flexShrink: 0, fontFamily: 'var(--font-mono)' }}
                   title="Copy email address to clipboard"
                 >
-                  {copied ? '✓ Copied' : 'Copy'}
+                  {copied ? '✓ Copied!' : 'Copy'}
                 </button>
-              </div>
+              </SpotlightCard>
 
               {/* Location Card */}
-              <div 
-                className="glass-card"
-                style={{ 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  gap: '1.25rem',
+              <SpotlightCard
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '1.15rem',
                   padding: '1.35rem'
                 }}
               >
@@ -246,7 +263,7 @@ export default function Contact() {
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600 }}>Location</div>
                   <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.95rem' }}>{personalInfo.location} (Remote Available)</div>
                 </div>
-              </div>
+              </SpotlightCard>
             </div>
 
             {/* Social Network Profiles */}
@@ -285,7 +302,7 @@ export default function Contact() {
           </div>
 
           {/* Phase 4: Validated Interactive Contact Form */}
-          <div className="glass-card" style={{ padding: '2.5rem' }}>
+          <SpotlightCard style={{ padding: 'clamp(1.75rem, 3vw, 2.5rem)' }}>
             <h3 style={{ fontSize: '1.45rem', fontWeight: 800, marginBottom: '0.5rem', letterSpacing: '-0.02em' }}>
               Send a Message
             </h3>
@@ -447,8 +464,9 @@ export default function Contact() {
                 )}
               </button>
             </form>
+          </SpotlightCard>
           </div>
-        </div>
+        </Reveal>
       </div>
     </div>
   );
