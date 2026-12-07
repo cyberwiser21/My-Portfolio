@@ -7,7 +7,7 @@ export const personalInfo = {
   location: "India",
   email: "tejaspatil1845@gmail.com",
   github: "https://github.com/cyberwiser21",
-  linkedin: "https://www.linkedin.com/in/tejas-patil-542032326?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+  linkedin: "https://www.linkedin.com/in/tejas-patil-542032326/",
   statusBadge: "Open to Software & ML Internships",
   avatarUrl: "/Tejas_Patil.jpeg"
 };

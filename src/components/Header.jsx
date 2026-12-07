@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { useTheme } from '../context/ThemeContext';
+import { personalInfo } from '../data/portfolioData';
 import './Header.css';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
+  const [avatarError, setAvatarError] = useState(false);
 
   const toggleMenu = () => {
     setMobileMenuOpen((prev) => !prev);
@@ -43,7 +43,21 @@ export default function Header() {
       <header className="site-header">
         <div className="container header-inner">
           <Link to="/" className="brand-logo" onClick={closeMenu}>
-            <span>Tejas</span><span className="brand-highlight">Patil.</span>
+            <span className="brand-avatar-wrap" aria-hidden="true">
+              {!avatarError ? (
+                <img
+                  src={personalInfo.avatarUrl || '/Tejas_Patil.jpeg'}
+                  alt=""
+                  className="brand-avatar-img"
+                  onError={() => setAvatarError(true)}
+                />
+              ) : (
+                <span className="brand-avatar-fallback">TP</span>
+              )}
+            </span>
+            <span className="brand-name">
+              <span>Tejas</span><span className="brand-highlight">Patil.</span>
+            </span>
           </Link>
 
           <nav>
@@ -98,35 +112,34 @@ export default function Header() {
           </nav>
 
           <div className="header-actions">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="theme-toggle-btn"
-              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            >
-              {theme === 'dark' ? (
+            <div className="header-social-links" aria-label="Social Profiles">
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="header-social-btn"
+                aria-label="LinkedIn Profile"
+                title="LinkedIn"
+              >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="5"></circle>
-                  <line x1="12" y1="1" x2="12" y2="3"></line>
-                  <line x1="12" y1="21" x2="12" y2="23"></line>
-                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                  <line x1="1" y1="12" x2="3" y2="12"></line>
-                  <line x1="21" y1="12" x2="23" y2="12"></line>
-                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
                 </svg>
-              ) : (
+              </a>
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noreferrer"
+                className="header-social-btn"
+                aria-label="GitHub Profile"
+                title="GitHub"
+              >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
                 </svg>
-              )}
-            </button>
-
-            <Link to="/contact" className="btn btn-primary header-cta" onClick={closeMenu}>
-              Get in Touch
-            </Link>
+              </a>
+            </div>
 
             {/* Phase 4: Animated Mobile Hamburger Toggle Button */}
             <button 
