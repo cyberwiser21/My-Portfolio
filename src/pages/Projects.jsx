@@ -16,7 +16,10 @@ export default function Projects() {
   const [selectedTech, setSelectedTech] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categories = ['All', 'Machine Learning & AI', 'Web & Database Systems'];
+  const categories = useMemo(() => {
+    const catSet = new Set(projects.map((p) => p.category));
+    return ['All', ...Array.from(catSet)];
+  }, []);
 
   const allTechnologies = useMemo(() => {
     const techSet = new Set();
