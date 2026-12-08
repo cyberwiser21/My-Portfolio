@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import SpotlightCard from './SpotlightCard';
 import { personalInfo } from '../data/portfolioData';
+import { EASE_OUT, buttonHover, buttonTap, useCanHover } from '../animations/motionVariants';
 
 // Optional: Add a Formspree endpoint (e.g. "https://formspree.io/f/xxxxxxx") to enable backend delivery.
 // When empty, form submission opens a pre-filled email draft in the visitor's email client.
 const FORMSPREE_ENDPOINT = '';
 
 export default function ContactForm({ idPrefix = 'contact' }) {
+  const canHover = useCanHover();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -130,53 +133,67 @@ export default function ContactForm({ idPrefix = 'contact' }) {
         Have an internship opportunity, project collaboration, or question? Send a quick email directly.
       </p>
 
-      {status === 'success' && (
-        <div
-          role="status"
-          style={{
-            background: 'rgba(16, 185, 129, 0.14)',
-            border: '1px solid rgba(16, 185, 129, 0.35)',
-            padding: '1.1rem',
-            borderRadius: 'var(--radius-sm)',
-            color: '#34d399',
-            fontSize: '0.9rem',
-            marginBottom: '1.35rem',
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: '0.7rem',
-            lineHeight: 1.55
-          }}
-        >
-          <span aria-hidden="true">✓</span>
-          <div>{feedbackMessage}</div>
-        </div>
-      )}
-
-      {status === 'error' && (
-        <div
-          role="alert"
-          style={{
-            background: 'rgba(239, 68, 68, 0.14)',
-            border: '1px solid rgba(239, 68, 68, 0.35)',
-            padding: '1.1rem',
-            borderRadius: 'var(--radius-sm)',
-            color: '#f87171',
-            fontSize: '0.9rem',
-            marginBottom: '1.35rem',
-            lineHeight: 1.55
-          }}
-        >
-          <div>{feedbackMessage}</div>
-          <button
-            type="button"
-            onClick={launchMailtoClient}
-            className="btn btn-secondary"
-            style={{ marginTop: '0.75rem', padding: '0.4rem 0.85rem', fontSize: '0.8rem' }}
+      <AnimatePresence mode="wait">
+        {status === 'success' && (
+          <motion.div
+            key="form-success"
+            role="status"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: EASE_OUT }}
+            style={{
+              background: 'rgba(16, 185, 129, 0.14)',
+              border: '1px solid rgba(16, 185, 129, 0.35)',
+              padding: '1.1rem',
+              borderRadius: 'var(--radius-sm)',
+              color: '#34d399',
+              fontSize: '0.9rem',
+              marginBottom: '1.35rem',
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '0.7rem',
+              lineHeight: 1.55
+            }}
           >
-            Open Email Client ↗
-          </button>
-        </div>
-      )}
+            <span aria-hidden="true">✓</span>
+            <div>{feedbackMessage}</div>
+          </motion.div>
+        )}
+
+        {status === 'error' && (
+          <motion.div
+            key="form-error"
+            role="alert"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: EASE_OUT }}
+            style={{
+              background: 'rgba(239, 68, 68, 0.14)',
+              border: '1px solid rgba(239, 68, 68, 0.35)',
+              padding: '1.1rem',
+              borderRadius: 'var(--radius-sm)',
+              color: '#f87171',
+              fontSize: '0.9rem',
+              marginBottom: '1.35rem',
+              lineHeight: 1.55
+            }}
+          >
+            <div>{feedbackMessage}</div>
+            <motion.button
+              type="button"
+              onClick={launchMailtoClient}
+              className="btn btn-secondary"
+              style={{ marginTop: '0.75rem', padding: '0.4rem 0.85rem', fontSize: '0.8rem' }}
+              whileHover={canHover ? buttonHover : undefined}
+              whileTap={buttonTap}
+            >
+              Open Email Client ↗
+            </motion.button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
         <div>
@@ -264,11 +281,13 @@ export default function ContactForm({ idPrefix = 'contact' }) {
           )}
         </div>
 
-        <button
+        <motion.button
           type="submit"
           className="btn btn-primary"
           disabled={status === 'submitting'}
           style={{ width: '100%', marginTop: '0.35rem' }}
+          whileHover={canHover && status !== 'submitting' ? buttonHover : undefined}
+          whileTap={status !== 'submitting' ? buttonTap : undefined}
         >
           {status === 'submitting' ? (
             <>
@@ -278,7 +297,7 @@ export default function ContactForm({ idPrefix = 'contact' }) {
           ) : (
             'Send Message →'
           )}
-        </button>
+        </motion.button>
       </form>
     </SpotlightCard>
   );

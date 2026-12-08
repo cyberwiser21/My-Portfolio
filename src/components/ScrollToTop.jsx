@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'motion/react';
+import { EASE_OUT, buttonTap, useCanHover } from '../animations/motionVariants';
 
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
   const [isVisible, setIsVisible] = useState(false);
+  const canHover = useCanHover();
 
   // Scroll to target section hash or top on route change
   useEffect(() => {
@@ -46,20 +49,26 @@ export default function ScrollToTop() {
   };
 
   return (
-    <>
+    <AnimatePresence>
       {isVisible && (
-        <button
+        <motion.button
           type="button"
           onClick={scrollToTop}
           className="scroll-to-top-btn"
           aria-label="Scroll to top of page"
           title="Scroll to top"
+          initial={{ opacity: 0, scale: 0.8, y: 14 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.8, y: 14 }}
+          transition={{ duration: 0.24, ease: EASE_OUT }}
+          whileHover={canHover ? { y: -3, scale: 1.06 } : undefined}
+          whileTap={buttonTap}
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <polyline points="18 15 12 9 6 15"></polyline>
           </svg>
-        </button>
+        </motion.button>
       )}
-    </>
+    </AnimatePresence>
   );
 }

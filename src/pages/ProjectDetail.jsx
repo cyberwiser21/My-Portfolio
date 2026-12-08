@@ -41,7 +41,7 @@ export default function ProjectDetail() {
   const nextProject = projectIndex < projects.length - 1 ? projects[projectIndex + 1] : null;
 
   return (
-    <div className="page-container project-detail-page animate-fade-in">
+    <div className="page-container project-detail-page">
       <div className="container">
         {/* Back Link */}
         <div style={{ marginBottom: '2rem' }}>

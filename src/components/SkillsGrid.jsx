@@ -1,6 +1,13 @@
 import React from 'react';
-import Reveal from './Reveal';
+import { motion } from 'motion/react';
 import SpotlightCard from './SpotlightCard';
+import {
+  VIEWPORT_ONCE,
+  staggerContainer,
+  staggerItem,
+  hoverLift,
+  useCanHover
+} from '../animations/motionVariants';
 
 function SkillCategoryIcon({ type }) {
   if (type === 'code') {
@@ -233,10 +240,23 @@ export function SkillLogo({ name }) {
 }
 
 export default function SkillsGrid({ categories = [] }) {
+  const canHover = useCanHover();
+
   return (
-    <div className="skills-cards-grid">
-      {categories.map((cat, idx) => (
-        <Reveal key={cat.category} delay={idx * 65} style={{ display: 'flex' }}>
+    <motion.div
+      className="skills-cards-grid"
+      variants={staggerContainer}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT_ONCE}
+    >
+      {categories.map((cat) => (
+        <motion.div
+          key={cat.category}
+          variants={staggerItem}
+          whileHover={canHover ? hoverLift : undefined}
+          style={{ display: 'flex' }}
+        >
           <SpotlightCard className="skill-category-card">
             <div className="skill-category-header">
               <div className="skill-category-icon">
@@ -258,15 +278,20 @@ export default function SkillsGrid({ categories = [] }) {
 
             <div className="skill-pills-wrap" style={{ marginTop: 'auto' }}>
               {cat.skills.map((skill) => (
-                <span key={skill} className="skill-pill">
+                <motion.span
+                  key={skill}
+                  className="skill-pill"
+                  whileHover={canHover ? { y: -2, scale: 1.04 } : undefined}
+                  whileTap={{ scale: 0.97 }}
+                >
                   <SkillLogo name={skill} />
                   <span>{skill}</span>
-                </span>
+                </motion.span>
               ))}
             </div>
           </SpotlightCard>
-        </Reveal>
+        </motion.div>
       ))}
-    </div>
+    </motion.div>
   );
 }

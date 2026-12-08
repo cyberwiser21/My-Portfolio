@@ -9,7 +9,7 @@ export default function NotFound() {
   });
 
   return (
-    <div className="page-container not-found-page animate-fade-in" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', minHeight: 'calc(100vh - 180px)' }}>
+    <div className="page-container not-found-page" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', minHeight: 'calc(100vh - 180px)' }}>
       <div className="container" style={{ maxWidth: '640px' }}>
         <div 
           className="glass-card" 

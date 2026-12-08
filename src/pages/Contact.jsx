@@ -33,7 +33,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="page-container contact-page animate-fade-in">
+    <div className="page-container contact-page">
       <Toast visible={copied} message={`Copied ${personalInfo.email} to clipboard!`} />
 
       <div className="container">

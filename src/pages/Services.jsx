@@ -13,7 +13,7 @@ export default function Services() {
   });
 
   return (
-    <div className="page-container services-page animate-fade-in">
+    <div className="page-container services-page">
       <div className="container">
         <div className="section-header">
           <span className="badge">Developing Capabilities</span>

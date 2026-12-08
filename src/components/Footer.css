@@ -60,15 +60,17 @@
 }
 
 .footer-col a {
+  display: inline-block;
   color: var(--text-secondary);
   font-size: 0.9rem;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
-.footer-col a:hover {
-  color: var(--text-primary);
-  transform: translateX(4px);
-  display: inline-block;
+@media (hover: hover) {
+  .footer-col a:hover {
+    color: var(--text-primary);
+    transform: translateX(4px);
+  }
 }
 
 .social-links {
@@ -86,15 +88,16 @@
   background: var(--bg-card);
   color: var(--text-secondary);
   border: 1px solid var(--border-color);
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.social-icon-btn:hover {
-  color: #ffffff;
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  transform: translateY(-4px) scale(1.06);
-  box-shadow: 0 8px 20px var(--accent-glow);
+@media (hover: hover) {
+  .social-icon-btn:hover {
+    color: #ffffff;
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    box-shadow: 0 8px 20px var(--accent-glow);
+  }
 }
 
 .footer-bottom {

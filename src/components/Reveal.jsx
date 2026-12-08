@@ -1,57 +1,64 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
+import { motion } from 'motion/react';
+import {
+  EASE_OUT,
+  VIEWPORT_ONCE,
+  fadeIn,
+  fadeInUp,
+  fadeInLeft,
+  fadeInRight,
+  scaleIn
+} from '../animations/motionVariants';
+
+const VARIANT_MAP = {
+  fadeIn,
+  fadeInUp,
+  fadeInLeft,
+  fadeInRight,
+  scaleIn
+};
 
 /**
- * Hardware-accelerated scroll reveal wrapper using IntersectionObserver.
- * Respects prefers-reduced-motion automatically via CSS and fallback logic.
+ * Reusable scroll-triggered reveal wrapper powered by Motion for React.
+ * Honors <MotionConfig reducedMotion="user"> automatically.
  */
 export default function Reveal({
   children,
   delay = 0,
+  variant = 'fadeInUp',
   className = '',
   style = {},
-  as: Component = 'div',
+  as = 'div',
   ...props
 }) {
-  const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(() => {
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-    return false;
-  });
+  const MotionTag = motion[as] || motion.div;
+  const selectedVariant = VARIANT_MAP[variant] || fadeInUp;
 
-  useEffect(() => {
-    if (isVisible) return;
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
-      setIsVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            observer.unobserve(node);
+  const customVariants =
+    delay > 0
+      ? {
+          hidden: selectedVariant.hidden,
+          visible: {
+            ...selectedVariant.visible,
+            transition: {
+              ...(selectedVariant.visible?.transition || { duration: 0.5, ease: EASE_OUT }),
+              delay: delay / 1000
+            }
           }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [isVisible]);
+        }
+      : selectedVariant;
 
   return (
-    <Component
-      ref={ref}
-      className={`reveal-block ${isVisible ? 'is-visible' : ''} ${className}`}
-      style={{ '--reveal-delay': `${delay}ms`, ...style }}
+    <MotionTag
+      variants={customVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT_ONCE}
+      className={className}
+      style={style}
       {...props}
     >
       {children}
-    </Component>
+    </MotionTag>
   );
 }

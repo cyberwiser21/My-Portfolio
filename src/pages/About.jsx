@@ -16,7 +16,7 @@ export default function About() {
   });
 
   return (
-    <div className="page-container about-page animate-fade-in">
+    <div className="page-container about-page">
       <div className="container">
         <div className="section-header">
           <span className="badge">Get to know me</span>

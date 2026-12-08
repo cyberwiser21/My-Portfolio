@@ -1,8 +1,9 @@
 import React, { useState, useMemo } from 'react';
+import { motion } from 'motion/react';
 import ProjectCard from '../components/ProjectCard';
-import Reveal from '../components/Reveal';
 import SpotlightCard from '../components/SpotlightCard';
 import { useSEO } from '../hooks/useSEO';
+import { staggerContainer, buttonHover, buttonTap, useCanHover } from '../animations/motionVariants';
 import { projects, personalInfo } from '../data/portfolioData';
 
 export default function Projects() {
@@ -15,6 +16,7 @@ export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedTech, setSelectedTech] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const canHover = useCanHover();
 
   const categories = useMemo(() => {
     const catSet = new Set(projects.map((p) => p.category));
@@ -57,7 +59,7 @@ export default function Projects() {
   const hasActiveFilters = selectedCategory !== 'All' || selectedTech !== 'All' || searchQuery.trim() !== '';
 
   return (
-    <div className="page-container projects-page animate-fade-in">
+    <div className="page-container projects-page">
       <div className="container">
         <div className="section-header">
           <span className="badge">Portfolio</span>
@@ -202,24 +204,36 @@ export default function Projects() {
             <p style={{ color: 'var(--text-secondary)', maxWidth: '480px', marginBottom: '1.75rem', fontSize: '0.95rem' }}>
               Try adjusting your search terms or clearing the selected category and technology filters.
             </p>
-            <button type="button" onClick={resetFilters} className="btn btn-primary" style={{ fontSize: '0.9rem' }}>
+            <motion.button
+              type="button"
+              onClick={resetFilters}
+              className="btn btn-primary"
+              style={{ fontSize: '0.9rem' }}
+              whileHover={canHover ? buttonHover : undefined}
+              whileTap={buttonTap}
+            >
               Reset All Filters
-            </button>
+            </motion.button>
           </SpotlightCard>
         ) : (
-          <div className="projects-grid">
-            {filteredProjects.map((project, idx) => (
-              <Reveal key={project.id} delay={idx * 80} style={{ display: 'flex' }}>
-                <ProjectCard
-                  project={project}
-                  headingTag="h2"
-                  showFullHighlights={true}
-                  selectedTech={selectedTech}
-                  onTechClick={(tech) => setSelectedTech(tech)}
-                />
-              </Reveal>
+          <motion.div
+            key={`${selectedCategory}-${selectedTech}-${searchQuery}`}
+            className="projects-grid"
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+          >
+            {filteredProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                headingTag="h2"
+                showFullHighlights={true}
+                selectedTech={selectedTech}
+                onTechClick={(tech) => setSelectedTech(tech)}
+              />
             ))}
-          </div>
+          </motion.div>
         )}
       </div>
     </div>

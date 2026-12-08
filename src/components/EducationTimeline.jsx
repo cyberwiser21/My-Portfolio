@@ -1,24 +1,49 @@
-import React from 'react';
-import Reveal from './Reveal';
+import React, { useRef } from 'react';
+import { motion, useInView } from 'motion/react';
 import SpotlightCard from './SpotlightCard';
+import { EASE_OUT, hoverLift, useCanHover } from '../animations/motionVariants';
 
 /**
- * Clean, responsive Education timeline rendered from portfolioData.aboutMe.education
+ * Scroll-triggered Education timeline rendered from portfolioData.aboutMe.education
  */
 export default function EducationTimeline({ items = [] }) {
+  const containerRef = useRef(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.2 });
+  const canHover = useCanHover();
   const isSingle = items.length <= 1;
 
   return (
-    <div className={`education-timeline ${isSingle ? 'is-single' : ''}`}>
+    <div ref={containerRef} className={`education-timeline ${isSingle ? 'is-single' : ''}`}>
       {items.map((edu, idx) => (
-        <Reveal key={edu.id || idx} delay={idx * 80}>
-          <div className="timeline-item">
-            {!isSingle && (
-              <div className="timeline-marker" aria-hidden="true">
-                <span className="timeline-dot" />
-              </div>
-            )}
+        <motion.div
+          key={edu.id || idx}
+          className="timeline-item"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.55, delay: idx * 0.12, ease: EASE_OUT }}
+        >
+          {!isSingle && (
+            <div className="timeline-marker" aria-hidden="true">
+              <motion.span
+                className="timeline-line"
+                initial={{ scaleY: 0 }}
+                animate={isInView ? { scaleY: 1 } : { scaleY: 0 }}
+                transition={{ duration: 0.6, delay: idx * 0.12 + 0.1, ease: EASE_OUT }}
+                style={{ originY: 0 }}
+              />
+              <motion.span
+                className="timeline-dot"
+                initial={{ scale: 0 }}
+                animate={isInView ? { scale: 1 } : { scale: 0 }}
+                transition={{ duration: 0.35, delay: idx * 0.12 + 0.15, ease: EASE_OUT }}
+              />
+            </div>
+          )}
 
+          <motion.div
+            whileHover={canHover ? hoverLift : undefined}
+            style={{ width: '100%' }}
+          >
             <SpotlightCard className="timeline-card">
               <div className="timeline-card-top">
                 <div className="timeline-main">
@@ -53,8 +78,8 @@ export default function EducationTimeline({ items = [] }) {
                 </div>
               )}
             </SpotlightCard>
-          </div>
-        </Reveal>
+          </motion.div>
+        </motion.div>
       ))}
     </div>
   );

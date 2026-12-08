@@ -1,6 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import SpotlightCard from './SpotlightCard';
+import {
+  staggerItem,
+  hoverLift,
+  buttonHover,
+  buttonTap,
+  useCanHover
+} from '../animations/motionVariants';
+
+const MotionLink = motion.create(Link);
 
 function ProjectVisualGraphic({ type }) {
   if (type === 'ecg') {
@@ -88,116 +98,132 @@ export default function ProjectCard({
   headingTag: HeadingTag = 'h3',
   showFullHighlights = false
 }) {
+  const canHover = useCanHover();
+
   return (
-    <SpotlightCard as="article" className="project-card">
-      {/* Project Visual Header */}
-      <div className="project-visual-banner">
-        <div className="project-visual-grid-bg" aria-hidden="true" />
-        <div className="project-visual-motion">
-          <ProjectVisualGraphic type={project.visualType} />
-        </div>
-        <Link
-          to={`/projects/${project.id}`}
-          className="project-quick-view"
-          aria-label={`Read more about ${project.title}`}
-        >
-          <span>Read Case Study</span>
-          <span aria-hidden="true">→</span>
-        </Link>
-      </div>
-
-      {/* Card Header */}
-      <div className="project-card-header">
-        <div className="project-meta-row">
-          <span className="domain-pill">{project.category}</span>
-          <span className="project-badge-text">{project.badge}</span>
-        </div>
-
-        <HeadingTag className="project-card-title">
-          <Link to={`/projects/${project.id}`}>{project.title}</Link>
-        </HeadingTag>
-      </div>
-
-      {/* Body: Description + Highlights + Tech Stack */}
-      <div className="project-card-body">
-        <p className="project-card-desc">
-          {project.shortDescription}
-        </p>
-
-        {showFullHighlights && project.highlights?.length > 0 && (
-          <ul className="project-highlights-list">
-            {project.highlights.map((h, idx) => (
-              <li key={idx}>
-                <span className="highlight-chevron" aria-hidden="true">›</span>
-                <span>{h}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {/* Technologies Used */}
-        <div className="project-tech-row">
-          {project.technologies.map((tech) => (
-            <button
-              key={tech}
-              type="button"
-              onClick={onTechClick ? () => onTechClick(tech) : undefined}
-              className={`tech-chip ${selectedTech === tech ? 'active' : ''} ${onTechClick ? 'is-interactive' : ''}`}
-              disabled={!onTechClick}
-              title={onTechClick ? `Filter by ${tech}` : tech}
-            >
-              {tech}
-            </button>
-          ))}
-        </div>
-
-        {/* Action Footer */}
-        <div className="project-card-footer">
-          <div className="project-card-links-left">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-github"
-                aria-label={`View Live Demo for ${project.title}`}
-              >
-                <span>Live Demo</span>
-                <span className="github-arrow" aria-hidden="true">↗</span>
-              </a>
-            )}
-            {project.githubUrl ? (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-github"
-                aria-label={`View GitHub repository for ${project.title}`}
-              >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                </svg>
-                <span>GitHub</span>
-                <span className="github-arrow" aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <span className="archive-badge">
-                <span className="archive-dot" aria-hidden="true"></span>
-                Academic Build
-              </span>
-            )}
+    <motion.div
+      variants={staggerItem}
+      whileHover={canHover ? hoverLift : undefined}
+      style={{ display: 'flex', width: '100%' }}
+    >
+      <SpotlightCard as="article" className="project-card" style={{ width: '100%' }}>
+        {/* Project Visual Header */}
+        <div className="project-visual-banner">
+          <div className="project-visual-grid-bg" aria-hidden="true" />
+          <div className="project-visual-motion">
+            <ProjectVisualGraphic type={project.visualType} />
           </div>
-
           <Link
             to={`/projects/${project.id}`}
-            className="btn-case-study"
+            className="project-quick-view"
             aria-label={`Read more about ${project.title}`}
           >
-            <span>Read More</span>
-            <span className="case-study-arrow" aria-hidden="true">→</span>
+            <span>Read Case Study</span>
+            <span aria-hidden="true">→</span>
           </Link>
         </div>
-      </div>
-    </SpotlightCard>
+
+        {/* Card Header */}
+        <div className="project-card-header">
+          <div className="project-meta-row">
+            <span className="domain-pill">{project.category}</span>
+            <span className="project-badge-text">{project.badge}</span>
+          </div>
+
+          <HeadingTag className="project-card-title">
+            <Link to={`/projects/${project.id}`}>{project.title}</Link>
+          </HeadingTag>
+        </div>
+
+        {/* Body: Description + Highlights + Tech Stack */}
+        <div className="project-card-body">
+          <p className="project-card-desc">
+            {project.shortDescription}
+          </p>
+
+          {showFullHighlights && project.highlights?.length > 0 && (
+            <ul className="project-highlights-list">
+              {project.highlights.map((h, idx) => (
+                <li key={idx}>
+                  <span className="highlight-chevron" aria-hidden="true">›</span>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {/* Technologies Used */}
+          <div className="project-tech-row">
+            {project.technologies.map((tech) => (
+              <motion.button
+                key={tech}
+                type="button"
+                onClick={onTechClick ? () => onTechClick(tech) : undefined}
+                className={`tech-chip ${selectedTech === tech ? 'active' : ''} ${onTechClick ? 'is-interactive' : ''}`}
+                disabled={!onTechClick}
+                title={onTechClick ? `Filter by ${tech}` : tech}
+                whileHover={canHover ? { y: -1, scale: 1.04 } : undefined}
+                whileTap={onTechClick ? buttonTap : undefined}
+              >
+                {tech}
+              </motion.button>
+            ))}
+          </div>
+
+          {/* Action Footer */}
+          <div className="project-card-footer">
+            <div className="project-card-links-left">
+              {project.liveUrl && (
+                <motion.a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-github"
+                  aria-label={`View Live Demo for ${project.title}`}
+                  whileHover={canHover ? buttonHover : undefined}
+                  whileTap={buttonTap}
+                >
+                  <span>Live Demo</span>
+                  <span className="github-arrow" aria-hidden="true">↗</span>
+                </motion.a>
+              )}
+              {project.githubUrl ? (
+                <motion.a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-github"
+                  aria-label={`View GitHub repository for ${project.title}`}
+                  whileHover={canHover ? buttonHover : undefined}
+                  whileTap={buttonTap}
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>GitHub</span>
+                  <span className="github-arrow" aria-hidden="true">↗</span>
+                </motion.a>
+              ) : (
+                <span className="archive-badge">
+                  <span className="archive-dot" aria-hidden="true"></span>
+                  Academic Build
+                </span>
+              )}
+            </div>
+
+            <MotionLink
+              to={`/projects/${project.id}`}
+              className="btn-case-study"
+              aria-label={`Read more about ${project.title}`}
+              whileHover={canHover ? buttonHover : undefined}
+              whileTap={buttonTap}
+            >
+              <span>Read More</span>
+              <span className="case-study-arrow" aria-hidden="true">→</span>
+            </MotionLink>
+          </div>
+        </div>
+      </SpotlightCard>
+    </motion.div>
   );
 }
