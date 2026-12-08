@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Avatar from '../components/Avatar';
+import EducationTimeline from '../components/EducationTimeline';
 import Reveal from '../components/Reveal';
+import SkillsGrid from '../components/SkillsGrid';
 import SpotlightCard from '../components/SpotlightCard';
 import { useSEO } from '../hooks/useSEO';
 import { personalInfo, aboutMe, skillCategories } from '../data/portfolioData';
@@ -56,7 +58,7 @@ export default function About() {
                 <div className="bento-stat-grid" style={{ width: '100%', textAlign: 'left', marginTop: 0 }}>
                   <div className="bento-stat-item">
                     <div className="bento-stat-label">Degree</div>
-                    <div className="bento-stat-value">B.E. Information Tech</div>
+                    <div className="bento-stat-value">B.Tech Information Tech</div>
                   </div>
                   <div className="bento-stat-item">
                     <div className="bento-stat-label">Focus</div>
@@ -159,110 +161,22 @@ export default function About() {
             </div>
           </Reveal>
 
-          <div className="bento-skills-grid">
-            {skillCategories.map((group, index) => {
-              const spanClass =
-                index === 0 || index === 3
-                  ? 'bento-skill-card bento-skill-card-wide'
-                  : 'bento-skill-card bento-skill-card-compact';
-
-              return (
-                <Reveal key={group.category} delay={index * 75} className={spanClass} style={{ display: 'flex' }}>
-                  <SpotlightCard style={{ padding: '2rem', display: 'flex', flexDirection: 'column', width: '100%' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.85rem' }}>
-                      <div
-                        style={{
-                          width: '36px',
-                          height: '36px',
-                          borderRadius: 'var(--radius-sm)',
-                          background: 'var(--accent-subtle)',
-                          border: '1px solid var(--border-accent)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          color: 'var(--accent-primary)',
-                          fontFamily: 'var(--font-mono)',
-                          fontWeight: 700,
-                          fontSize: '0.85rem'
-                        }}
-                      >
-                        0{index + 1}
-                      </div>
-                      <h3 style={{ fontSize: '1.22rem', fontWeight: 700, margin: 0, color: 'var(--text-primary)' }}>
-                        {group.category}
-                      </h3>
-                    </div>
-
-                    <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginBottom: '1.5rem', lineHeight: 1.6 }}>
-                      {group.description}
-                    </p>
-
-                    <div className="skill-pills-wrap">
-                      {group.skills.map((skill) => (
-                        <span key={skill} className="skill-pill">
-                          <span className="skill-pill-dot" aria-hidden="true"></span>
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </SpotlightCard>
-                </Reveal>
-              );
-            })}
-          </div>
+          <SkillsGrid categories={skillCategories} />
         </section>
 
-        {/* Education Timeline Bento */}
+        {/* Education Timeline */}
         <section style={{ margin: '5rem 0 2.5rem' }}>
           <Reveal>
             <div className="section-header">
               <span className="badge">Academic Journey</span>
-              <h2 className="section-title">Education & Milestones</h2>
+              <h2 className="section-title">Education</h2>
               <p className="section-subtitle">
-                Formal academic foundation combined with continuous self-initiated project explorations.
+                Formal academic foundation in Information Technology paired with continuous self-initiated software development.
               </p>
             </div>
           </Reveal>
 
-          <div className="bento-skills-grid">
-            <Reveal delay={60} className="bento-skill-card" style={{ display: 'flex' }}>
-              <SpotlightCard style={{ padding: '2.25rem', width: '100%' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.65rem' }}>
-                  <h3 style={{ fontSize: '1.22rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                    Bachelor of Engineering (B.E.) in Information Technology
-                  </h3>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--accent-primary)', fontWeight: 600, background: 'var(--accent-subtle)', border: '1px solid var(--border-accent)', padding: '0.3rem 0.8rem', borderRadius: 'var(--radius-full)' }}>
-                    Undergraduate • In Progress
-                  </span>
-                </div>
-                <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '0.85rem', fontWeight: 500 }}>
-                  Engineering College • {personalInfo.location}
-                </div>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.7, margin: 0 }}>
-                  Undertaking comprehensive coursework in computer systems, object-oriented programming, relational databases (SQL), data structures and algorithms, and applied machine learning.
-                </p>
-              </SpotlightCard>
-            </Reveal>
-
-            <Reveal delay={140} className="bento-skill-card" style={{ display: 'flex' }}>
-              <SpotlightCard style={{ padding: '2.25rem', width: '100%' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.65rem' }}>
-                  <h3 style={{ fontSize: '1.22rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                    Self-Driven Project Development & Learning
-                  </h3>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--accent-primary)', fontWeight: 600, background: 'var(--accent-subtle)', border: '1px solid var(--border-accent)', padding: '0.3rem 0.8rem', borderRadius: 'var(--radius-full)' }}>
-                    Continuous
-                  </span>
-                </div>
-                <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '0.85rem', fontWeight: 500 }}>
-                  Independent Explorations & GitHub
-                </div>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.7, margin: 0 }}>
-                  Designing and completing hands-on projects including deep learning biomedical signal classification with ResNet50, predictive blood glucose regression modeling with Scikit-learn, and a role-based College Complaint Management System with PHP and MySQL.
-                </p>
-              </SpotlightCard>
-            </Reveal>
-          </div>
+          <EducationTimeline items={aboutMe.education} />
         </section>
       </div>
     </div>

@@ -37,11 +37,17 @@ export default function Services() {
               gap: '1.25rem'
             }}
           >
-            <div style={{ fontSize: '1.6rem' }} aria-hidden="true">💡</div>
+            <div className="skill-category-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </div>
             <div>
-              <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
+              <h2 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
                 Transparent Work Philosophy
-              </h4>
+              </h2>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.925rem', lineHeight: 1.7, margin: 0 }}>
                 I believe in complete honesty regarding my technical capabilities. I do not claim senior-level expertise; instead, I offer diligent, enthusiastic, and dependable execution for beginner-to-intermediate tasks, backed by responsive communication and a fast learning curve.
               </p>
@@ -157,9 +163,9 @@ export default function Services() {
                 }
               ].map((s, idx) => (
                 <div key={idx} style={{ background: 'var(--bg-secondary)', padding: '1.5rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
-                  <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
+                  <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
                     {s.step}
-                  </h4>
+                  </h3>
                   <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
                     {s.detail}
                   </p>
@@ -171,9 +177,9 @@ export default function Services() {
 
                       {/* Call to Action */}
                       <div style={{ textAlign: 'center' }}>
-                        <h3 style={{ fontSize: '1.75rem', fontWeight: 700, marginBottom: '0.75rem' }}>
+                        <h2 style={{ fontSize: '1.75rem', fontWeight: 700, marginBottom: '0.75rem' }}>
                           Have a task or project you need help with?
-                        </h3>
+                        </h2>
                         <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', maxWidth: '600px', margin: '0 auto 2rem' }}>
                           Send over the details and let's see how I can support your goals.
                         </p>

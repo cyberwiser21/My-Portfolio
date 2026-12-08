@@ -2,22 +2,36 @@ import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export default function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [isVisible, setIsVisible] = useState(false);
 
-  // Scroll to top on route change
+  // Scroll to target section hash or top on route change
   useEffect(() => {
+    if (hash) {
+      const id = hash.replace('#', '');
+      let attempts = 0;
+      const tryScroll = () => {
+        const target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        attempts += 1;
+        if (attempts < 12) {
+          setTimeout(tryScroll, 50);
+        }
+      };
+      tryScroll();
+      return;
+    }
+
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   // Monitor window scroll position to show/hide floating button
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 320) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 320);
     };
 
     window.addEventListener('scroll', toggleVisibility, { passive: true });
@@ -35,12 +49,13 @@ export default function ScrollToTop() {
     <>
       {isVisible && (
         <button
+          type="button"
           onClick={scrollToTop}
           className="scroll-to-top-btn"
           aria-label="Scroll to top of page"
           title="Scroll to top"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <polyline points="18 15 12 9 6 15"></polyline>
           </svg>
         </button>
@@ -48,4 +63,3 @@ export default function ScrollToTop() {
     </>
   );
 }
-

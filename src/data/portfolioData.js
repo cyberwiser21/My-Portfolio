@@ -2,43 +2,56 @@ export const personalInfo = {
   name: "Tejas Patil",
   shortName: "Tejas",
   role: "IT Engineering Student | Aspiring Software Developer | Machine Learning Enthusiast",
-  headline: "IT Engineering Student & Aspiring Software Developer",
-  tagline: "Building practical digital solutions through code, creativity and continuous learning.",
+  headline: "Building Intelligent Solutions Through Code.",
+  tagline:
+    "An Information Technology engineering student passionate about software development, artificial intelligence, machine learning, and creating practical technology-driven solutions.",
   location: "India",
   email: "tejaspatil1845@gmail.com",
   github: "https://github.com/cyberwiser21",
   linkedin: "https://www.linkedin.com/in/tejas-patil-542032326/",
-  statusBadge: "Open to Software & ML Internships",
-  avatarUrl: "/Tejas_Patil.jpeg"
+
+  avatarUrl: "/Tejas_Patil.jpeg",
+  resumeUrl: "/resume.pdf"
 };
 
 export const aboutMe = {
   intro: [
-    "I am an Information Technology engineering student passionate about software development, Artificial Intelligence, Machine Learning, and problem-solving.",
-    "I genuinely enjoy building practical projects, experimenting with emerging technologies, and continuously pushing myself to level up my technical capabilities. My approach is grounded in curiosity, attention to detail, and creating reliable, well-structured digital solutions.",
-    "Currently, I am looking for internship opportunities and beginner-friendly freelance projects where I can contribute actively, solve meaningful problems, and continue learning alongside experienced engineers."
+    "I am an Information Technology engineering student with a strong interest in software development, artificial intelligence, machine learning, deep learning, and modern web development.",
+    "I enjoy turning ideas into practical, reliable software—from training deep neural networks and predictive regression models in Python to building structured database-backed web applications and clean user interfaces.",
+    "Driven by curiosity and continuous learning, I am currently focused on strengthening my problem-solving foundations and seeking internship opportunities or collaborative engineering projects where I can contribute and grow."
+  ],
+  interests: [
+    "Software Development",
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Deep Learning",
+    "Web Development",
+    "Problem-Solving"
   ],
   education: [
     {
-      degree: "Bachelor of Engineering (B.E.) in Information Technology",
-      institution: "Engineering College / University",
+      id: "B-Tech-IT",
+      degree: "Bachelor of Technology (B-Tech) in Information Technology",
+      institution: "SVKM Institute Of Technology, Dhule",
       location: "India",
-      status: "Undergraduate Student (In Progress)",
-      highlights: "Core coursework in Data Structures, Database Management Systems, Software Engineering, and Machine Learning fundamentals."
+      duration: "2023 – 2027",
+      status: "Undergraduate Student",
+      highlights:
+        "Core academic coursework covering Data Structures & Algorithms, Database Management Systems (MySQL), Web Technologies, Object-Oriented Programming, and Machine Learning fundamentals."
     }
   ],
   philosophy: [
     {
-      title: "Practical Problem Solving",
-      desc: "Focusing on writing clean code that solves real problems efficiently and reliably."
+      title: "Practical Engineering",
+      desc: "Focused on writing clean, maintainable code that solves real-world problems reliably."
     },
     {
-      title: "Continuous Learning",
-      desc: "Actively studying modern tools, reading technical documentation, and building hands-on projects."
+      title: "Applied AI & Data",
+      desc: "Exploring how machine learning and deep learning models translate data into actionable insights."
     },
     {
-      title: "Transparent & Honest",
-      desc: "Clear about my current skill level and enthusiastic about learning what I don't know yet."
+      title: "Continuous Growth",
+      desc: "Committed to honest self-assessment, steady learning, and mastering core computer science fundamentals."
     }
   ]
 };
@@ -46,154 +59,170 @@ export const aboutMe = {
 export const skillCategories = [
   {
     category: "Programming Languages",
-    description: "Core languages used for problem-solving, algorithms, and logic.",
-    skills: ["Python", "JavaScript", "SQL"]
+    icon: "code",
+    description: "Core languages used for algorithms, scripting, backend logic, and system fundamentals.",
+    skills: ["Python", "C", "C++", "PHP", "JavaScript"]
   },
   {
-    category: "Frontend Development",
-    description: "Building responsive, user-friendly, and accessible interfaces.",
-    skills: ["HTML", "CSS", "React.js"]
+    category: "Web Development",
+    icon: "web",
+    description: "Building responsive interfaces, semantic markup, and interactive web applications.",
+    skills: ["HTML", "CSS", "JavaScript", "React"]
   },
   {
-    category: "Machine Learning & AI",
-    description: "Exploring deep learning architectures and predictive modeling.",
-    skills: ["Machine Learning", "Deep Learning", "ResNet50", "Scikit-learn"]
+    category: "Database",
+    icon: "database",
+    description: "Relational schema design, structured queries, and normalized data management.",
+    skills: ["MySQL"]
   },
   {
-    category: "Databases & Tools",
-    description: "Data storage, version control, and development environments.",
-    skills: ["MySQL", "Git", "GitHub", "VS Code", "Streamlit"]
+    category: "AI and Machine Learning",
+    icon: "ai",
+    description: "Developing neural network classifiers and supervised regression models.",
+    skills: ["Machine Learning", "Deep Learning", "TensorFlow", "Scikit-learn", "ResNet50"]
+  },
+  {
+    category: "Tools and Platforms",
+    icon: "tools",
+    description: "Version control, experimentation notebooks, IDE workflows, and ML app prototyping.",
+    skills: ["Git", "GitHub", "VS Code", "Jupyter Notebook", "Streamlit"]
   }
 ];
 
 export const projects = [
   {
     id: "ecg-arrhythmia-classification",
-    title: "ECG-Based Arrhythmia Classification",
-    badge: "ResNet50 Architecture",
-    category: "Machine Learning & AI",
+    title: "Cardiovascular Disease Detection Using ECG Images",
+    badge: "Deep Learning • ResNet50",
+    category: "AI & Deep Learning",
     visualType: "ecg",
-    role: "Academic Researcher & Deep Learning Developer",
-    timeline: "Academic Semester Exploration",
-    problemSummary: "Manual ECG waveform inspection is slow and error-prone across noisy, high-variance heartbeat recordings.",
-    outcomeSummary: "Trained a ResNet50 model on MIT-BIH records achieving stable convergence across heartbeat categories (academic exploration).",
-    shortDescription: "Developed an academic machine learning project using a ResNet50-based deep learning architecture to classify ECG heartbeat categories from the MIT-BIH Arrhythmia dataset.",
-    detailedDescription: "Explored deep learning applications in biomedical signal analysis by implementing a ResNet50 convolutional neural network architecture. The model was trained and evaluated on ECG heartbeat records from the benchmark MIT-BIH Arrhythmia dataset to classify distinct heartbeat categories. (Note: Developed strictly as an academic exploration project, not as a clinically validated diagnostic system.)",
-    problem: "Manual interpretation of Electrocardiogram (ECG) heartbeat recordings is time-consuming and requires specialized cardiological expertise. Detecting subtle irregular heartbeats (arrhythmias) through automated neural architectures presents an interesting academic challenge due to signal noise, baseline wander, and patient-specific waveform variance in biomedical datasets.",
-    tools: ["Python", "TensorFlow", "Keras", "ResNet50", "NumPy", "Matplotlib", "PhysioNet WFDB"],
-    technologies: ["Python", "TensorFlow", "ResNet50", "Deep Learning"],
+    role: "Deep Learning Developer (Academic Project)",
+    timeline: "Academic Exploration",
+    problemSummary:
+      "Automated classification of ECG heartbeat signal images across distinct beat categories requires deep feature extraction tolerant to waveform noise.",
+    outcomeSummary:
+      "Implemented a ResNet50-based deep learning image classifier in TensorFlow/Keras to categorize ECG beat patterns from benchmark recordings.",
+    shortDescription:
+      "A deep learning-based ECG image classification project using a ResNet50 architecture to classify ECG beat categories.",
+    detailedDescription:
+      "An academic deep learning project exploring automated ECG beat classification using convolutional neural networks. A ResNet50 architecture was implemented with TensorFlow and Keras to classify ECG heartbeat image categories. (Note: Focused strictly on ECG beat category classification as an academic exploration, not a clinically validated diagnostic system for all cardiovascular diseases.)",
+    problem:
+      "Interpreting Electrocardiogram (ECG) waveforms manually requires specialized expertise and becomes challenging at scale. The goal of this academic project was to explore how residual convolutional architectures (ResNet50) classify visual ECG beat categories.",
+    tools: ["Python", "Deep Learning", "TensorFlow", "Keras", "ResNet50"],
+    technologies: ["Python", "Deep Learning", "TensorFlow", "Keras", "ResNet50"],
     process: [
       {
-        step: "Dataset Ingestion & Extraction",
-        detail: "Utilized records from the benchmark MIT-BIH Arrhythmia dataset containing annotated two-channel ambulatory ECG signal leads."
+        step: "ECG Image Preparation",
+        detail: "Prepared and standardized ECG heartbeat visual samples across target beat categories for convolutional model input."
       },
       {
-        step: "Signal Denoising & Heartbeat Segmentation",
-        detail: "Preprocessed electrical signal waveforms to mitigate high-frequency noise and baseline wander, segmenting continuous recording leads into individual heartbeat windows centered around R-peaks."
+        step: "ResNet50 Model Setup",
+        detail: "Configured a ResNet50 residual convolutional neural network in TensorFlow and Keras to extract hierarchical waveform features."
       },
       {
-        step: "Residual Architecture Adaptation",
-        detail: "Adapted the deep residual network architecture (ResNet50) for signal representations, leveraging identity shortcut connections to maintain gradient flow across deep convolutional layers."
-      },
-      {
-        step: "Model Training & Evaluation",
-        detail: "Trained across heartbeat categories using categorical cross-entropy loss, Adam optimization, and validation partitions to track classification accuracy."
+        step: "Training & Beat Category Classification",
+        detail: "Trained the classifier across ECG heartbeat categories using categorical cross-entropy loss and evaluated predictions on validation splits."
       }
     ],
-    results: "The trained ResNet50 model successfully achieved stable loss convergence on the MIT-BIH heartbeat dataset, illustrating the feasibility of residual neural networks for automated waveform feature extraction. (Important note: This was developed purely as an academic exploration into neural network architectures for signal processing, and is not a clinically validated or certified medical diagnostic tool.)",
+    results:
+      "Successfully demonstrated automated classification across distinct ECG beat categories using a ResNet50 deep learning pipeline. Scoped strictly as an academic ECG beat classification study rather than a clinical tool covering all cardiovascular conditions.",
     githubUrl: "https://github.com/cyberwiser21/ECG",
     liveUrl: null,
     featured: true,
     highlights: [
-      "Trained on the benchmark MIT-BIH Arrhythmia dataset",
-      "Leveraged ResNet50 deep residual learning architecture",
-      "Explored multi-category ECG heartbeat classification"
-    ]
-  },
-  {
-    id: "post-meal-blood-glucose-prediction",
-    title: "Post-Meal Blood Glucose Prediction",
-    badge: "Predictive Regression",
-    category: "Machine Learning & AI",
-    visualType: "regression",
-    role: "Machine Learning Developer & Data Analyst",
-    timeline: "Research & Exploration Project",
-    problemSummary: "Post-meal glucose levels vary non-linearly with macronutrients, medication timing, and patient biometrics.",
-    outcomeSummary: "Benchmarked Random Forest, Gradient Boosting & SVR with k-fold CV; ensemble trees showed highest stability.",
-    shortDescription: "Developed an experimental machine learning model to predict post-meal blood glucose levels using patient-related, medication-related, and nutritional features.",
-    detailedDescription: "An experimental regression project designed to forecast post-meal glycemic response. Analyzed multidimensional feature sets including nutritional intake, medication records, and individual patient parameters to train and compare predictive algorithms including Random Forest, Gradient Boosting, and Support Vector Regression.",
-    problem: "Postprandial (post-meal) blood glucose levels fluctuate dynamically based on complex interactions between dietary macronutrients, physical activity, medication timing, and individual metabolic parameters. The objective was to investigate whether classical supervised regression models could predict glycemic peaks from multi-factorial tabular inputs.",
-    tools: ["Python", "Pandas", "NumPy", "Scikit-learn", "Matplotlib", "Seaborn"],
-    technologies: ["Python", "Pandas", "NumPy", "Scikit-learn", "Machine Learning"],
-    process: [
-      {
-        step: "Data Collation & Cleansing",
-        detail: "Synthesized tabular patient records encompassing nutritional macronutrient values (carbohydrates, fats, proteins), medication/insulin dosage timestamps, and biometric features."
-      },
-      {
-        step: "Feature Engineering & Correlation",
-        detail: "Computed rolling averages, temporal lag features between meal intake and glucose measurement, and normalized numeric variables using standard scaling."
-      },
-      {
-        step: "Model Benchmarking",
-        detail: "Trained and evaluated multiple regression algorithms including Random Forest Regressor, Gradient Boosting Regressor, and Support Vector Regression (SVR)."
-      },
-      {
-        step: "Hyperparameter Optimization",
-        detail: "Tuned tree depths, estimator counts, and regularization parameters using k-fold cross-validation to minimize Mean Absolute Error (MAE) and Root Mean Squared Error (RMSE)."
-      }
-    ],
-    results: "Ensemble tree-based algorithms (Random Forest and Gradient Boosting) demonstrated superior predictive stability over single models by capturing non-linear feature interactions between meal macronutrients and time-lag factors, yielding consistent evaluation metrics across test partitions.",
-    githubUrl: null,
-    liveUrl: null,
-    featured: true,
-    highlights: [
-      "Explored Random Forest, Gradient Boosting, and Support Vector Regression (SVR)",
-      "Processed patient, dietary, and medication feature correlations",
-      "Compared regression metrics for predictive consistency"
+      "Built using Python, TensorFlow, Keras, and ResNet50",
+      "Classifies ECG beat categories from ECG image representations",
+      "Academic exploration into residual neural networks for biomedical signals"
     ]
   },
   {
     id: "college-complaint-management-system",
-    title: "College Complaint Management System",
-    badge: "PHP & MySQL Portal",
-    category: "Web & Database Systems",
+    title: "Complaint Management System",
+    badge: "Web & Database Portal",
+    category: "Web Development",
     visualType: "database",
     role: "Full-Stack & Database Developer",
     timeline: "Academic Web & DBMS Project",
-    problemSummary: "Manual or fragmented campus complaint tracking leaves students without visibility and slows down administrative resolution.",
-    outcomeSummary: "Built a role-based PHP & MySQL portal with Student/Admin dashboards, live status tracking, and prepared SQL queries.",
-    shortDescription: "Developed a full-stack web application using PHP and MySQL that enables college students to submit and track complaints while allowing administrators to filter and update resolution statuses.",
-    detailedDescription: "A centralized, role-based campus grievance management portal built with PHP and MySQL (college_complaint_system). Features session-authenticated Student and Admin gateways, normalized relational tables (students, admin, complaints), prepared SQL statements to prevent SQL injection, and real-time status tracking across Pending, In Progress, and Resolved states.",
-    problem: "Managing student complaints manually across campus departments often leads to lost requests, poor progress visibility, and slow administrative follow-ups. A structured web portal was needed so students can submit categorized complaints and track resolution status while admins triage tickets from one dashboard.",
-    tools: ["PHP", "MySQL", "HTML5", "CSS3", "mysqli Prepared Statements", "Python (db_check.py)"],
-    technologies: ["PHP", "MySQL", "SQL", "HTML", "CSS"],
+    problemSummary:
+      "Paper-based or fragmented student grievance handling lacks visibility and slows down administrative tracking.",
+    outcomeSummary:
+      "Built a role-based web portal with PHP and MySQL enabling student registration, complaint submission, and admin status resolution.",
+    shortDescription:
+      "A web-based complaint management system that allows students to register, log in, submit complaints, and track their resolution through an administrative interface.",
+    detailedDescription:
+      "A structured web-based complaint management system built with PHP, MySQL, HTML, CSS, and JavaScript. Students can create accounts, log in securely, file categorized complaints, and monitor status progress while administrators review and update resolution statuses from a dedicated management interface.",
+    problem:
+      "Manual complaint handling makes it difficult for students to check whether their issue is being addressed and creates bottlenecks for administrators managing submissions across departments.",
+    tools: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+    technologies: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
     process: [
       {
-        step: "Relational Database Design",
-        detail: "Designed the college_complaint_system MySQL schema (Database.sql) with students, admin, and complaints tables linked via foreign keys and ENUM status tracking ('Pending', 'In Progress', 'Resolved')."
+        step: "MySQL Database Schema",
+        detail: "Designed relational tables for students, administrators, and complaints with structured status tracking."
       },
       {
-        step: "Role-Based Authentication & Sessions",
-        detail: "Implemented separate registration and login flows for students and administrators with PHP session guards and hashed admin passwords."
+        step: "Authentication & Role Access",
+        detail: "Implemented student registration, login sessions, and separate administrative access workflows."
       },
       {
-        step: "Student & Admin Dashboards",
-        detail: "Built student_dashboard.php with Total/Pending/Resolved stat cards alongside view_complaints.php for admins to filter by status and update resolution state via update_status.php."
-      },
-      {
-        step: "SQL Security & DB Diagnostics",
-        detail: "Used parameterized mysqli prepared statements across all database handlers and added a Python mysql.connector verification script (db_check.py)."
+        step: "Submission & Resolution Dashboard",
+        detail: "Developed student complaint submission views alongside an admin interface to filter issues and update resolution status."
       }
     ],
-    results: "Delivered an end-to-end campus complaint workflow supporting student onboarding, categorized ticket submission, status-based admin filtering, and real-time Pending, In Progress, and Resolved updates backed by MySQL.",
-    githubUrl: null,
+    results:
+      "Delivered an organized end-to-end complaint workflow connecting student submissions directly to administrative review and live status tracking.",
+    githubUrl: "https://github.com/cyberwiser21/complaint-management-system",
     liveUrl: null,
     featured: true,
     highlights: [
-      "Role-based Student & Admin portals with PHP session guards",
-      "Normalized MySQL schema with foreign keys & prepared statements",
-      "Live status filtering and tracking (Pending, In Progress, Resolved)"
+      "Student registration, authentication, and complaint submission flows",
+      "Administrative interface to review complaints and update resolution status",
+      "Relational MySQL backend paired with PHP, HTML, CSS, and JavaScript"
+    ]
+  },
+  {
+    id: "post-meal-blood-glucose-prediction",
+    title: "Blood Glucose Prediction System",
+    badge: "Machine Learning • SVR",
+    category: "AI & Deep Learning",
+    visualType: "regression",
+    role: "Machine Learning Developer",
+    timeline: "ML Exploration Project",
+    problemSummary:
+      "Post-meal blood glucose response fluctuates non-linearly based on nutritional, medication, and individual input features.",
+    outcomeSummary:
+      "Developed a regression pipeline using Support Vector Regression (SVR), Pandas, and Scikit-learn with an interactive Streamlit interface.",
+    shortDescription:
+      "A machine learning-based system designed to predict post-meal blood glucose levels using relevant input features.",
+    detailedDescription:
+      "A machine learning regression system engineered to estimate post-meal blood glucose levels from relevant nutritional, patient, and medication features. Built using Pandas and Scikit-learn with Support Vector Regression (SVR), paired with an interactive Streamlit interface for entering input parameters.",
+    problem:
+      "Post-meal glycemic levels depend on multiple interacting variables such as dietary intake and patient-specific factors, making supervised regression modeling a practical way to explore prediction workflows.",
+    tools: ["Python", "Machine Learning", "Support Vector Regression", "Pandas", "Scikit-learn", "Streamlit"],
+    technologies: ["Python", "Machine Learning", "Support Vector Regression", "Pandas", "Scikit-learn", "Streamlit"],
+    process: [
+      {
+        step: "Data Preprocessing with Pandas",
+        detail: "Cleaned tabular feature records, handled missing values, and scaled numerical inputs for regression stability."
+      },
+      {
+        step: "Support Vector Regression Modeling",
+        detail: "Trained and evaluated Support Vector Regression (SVR) models in Scikit-learn to capture non-linear feature relationships."
+      },
+      {
+        step: "Streamlit Application Interface",
+        detail: "Built a clean Streamlit UI allowing users to input relevant meal and patient features to generate predicted post-meal glucose values."
+      }
+    ],
+    results:
+      "Implemented an interactive Python and Streamlit prediction workflow demonstrating end-to-end tabular preprocessing, SVR modeling, and user-facing inference.",
+    githubUrl: "https://github.com/cyberwiser21/post-meal-blood-glucose-prediction",
+    liveUrl: null,
+    featured: true,
+    highlights: [
+      "Preprocessed tabular features using Python and Pandas",
+      "Applied Support Vector Regression (SVR) via Scikit-learn",
+      "Packaged an interactive prediction interface using Streamlit"
     ]
   }
 ];
@@ -202,36 +231,29 @@ export const services = [
   {
     id: "python-automation",
     title: "Basic Python Programming & Automation",
-    description: "Developing custom automation scripts, file batch processing, web scraping tasks, and data manipulation utilities to automate repetitive workflows.",
+    description: "Developing custom automation scripts, file batch processing, and data manipulation utilities to streamline repetitive workflows.",
     skills: ["Python", "Scripting", "Automation"],
     suitableFor: "Small automation tasks, batch file processing, scripting"
   },
   {
     id: "sql-databases",
     title: "SQL Queries & Database Tasks",
-    description: "Writing and optimizing SQL queries, creating relational database schemas, filtering dataset records, and managing MySQL database tables.",
+    description: "Writing and organizing SQL queries, creating relational database schemas, and managing MySQL database tables.",
     skills: ["SQL", "MySQL", "Database Design"],
-    suitableFor: "Query creation, database restructuring, basic data retrieval"
+    suitableFor: "Query creation, database restructuring, data retrieval"
   },
   {
     id: "frontend-react",
     title: "Simple React & Frontend Development",
-    description: "Building clean, mobile-responsive user interfaces, interactive landing pages, and component-based frontend web pages using React.js, HTML, and CSS.",
-    skills: ["React.js", "HTML5", "CSS3", "JavaScript"],
+    description: "Building clean, mobile-responsive user interfaces and component-based web pages using HTML, CSS, JavaScript, and React.",
+    skills: ["React", "HTML", "CSS", "JavaScript"],
     suitableFor: "Personal sites, portfolio pages, responsive UI components"
   },
   {
     id: "streamlit-dashboards",
     title: "Streamlit Dashboard Development",
-    description: "Building interactive, clean web dashboards and rapid application prototypes for machine learning demos and data exploration using Python and Streamlit.",
-    skills: ["Streamlit", "Python", "Data Visualization"],
-    suitableFor: "ML model showcases, exploratory data dashboards, prototypes"
-  },
-  {
-    id: "docs-formatting",
-    title: "PowerPoint & Technical Documentation Formatting",
-    description: "Formatting technical reports, student project documentation, project summaries, and creating clean, professional PowerPoint slide presentations.",
-    skills: ["Technical Writing", "PowerPoint", "Documentation"],
-    suitableFor: "Academic project presentations, structured reports, slides"
+    description: "Building interactive web dashboards and application prototypes for machine learning models and data exploration using Python and Streamlit.",
+    skills: ["Streamlit", "Python", "Machine Learning"],
+    suitableFor: "ML model demos, exploratory dashboards, prototypes"
   }
 ];

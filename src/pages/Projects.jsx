@@ -89,8 +89,11 @@ export default function Projects() {
                 style={{ width: '100%', paddingLeft: '2.5rem' }}
                 aria-label="Search projects"
               />
-              <span style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} aria-hidden="true">
-                🔍
+              <span style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', display: 'inline-flex', pointerEvents: 'none' }} aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
               </span>
               {searchQuery && (
                 <button
@@ -189,7 +192,12 @@ export default function Projects() {
               alignItems: 'center'
             }}
           >
-            <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }} aria-hidden="true">🔎</div>
+            <div className="skill-category-icon" style={{ marginBottom: '1rem' }} aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
             <h3 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '0.5rem' }}>No projects match your current filters</h3>
             <p style={{ color: 'var(--text-secondary)', maxWidth: '480px', marginBottom: '1.75rem', fontSize: '0.95rem' }}>
               Try adjusting your search terms or clearing the selected category and technology filters.

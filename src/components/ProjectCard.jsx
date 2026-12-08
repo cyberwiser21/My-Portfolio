@@ -90,7 +90,7 @@ export default function ProjectCard({
 }) {
   return (
     <SpotlightCard as="article" className="project-card">
-      {/* Interactive Visual Preview Header */}
+      {/* Project Visual Header */}
       <div className="project-visual-banner">
         <div className="project-visual-grid-bg" aria-hidden="true" />
         <div className="project-visual-motion">
@@ -99,9 +99,9 @@ export default function ProjectCard({
         <Link
           to={`/projects/${project.id}`}
           className="project-quick-view"
-          aria-label={`Quick view ${project.title} case study`}
+          aria-label={`Read more about ${project.title}`}
         >
-          <span>Inspect Case Study</span>
+          <span>Read Case Study</span>
           <span aria-hidden="true">→</span>
         </Link>
       </div>
@@ -118,18 +118,11 @@ export default function ProjectCard({
         </HeadingTag>
       </div>
 
-      {/* Impact-First Body */}
+      {/* Body: Description + Highlights + Tech Stack */}
       <div className="project-card-body">
-        <div className="project-impact-stack">
-          <div className="project-impact-item">
-            <span className="impact-label">Problem</span>
-            <p>{project.problemSummary || project.shortDescription}</p>
-          </div>
-          <div className="project-impact-item">
-            <span className="impact-label impact-label-outcome">Outcome</span>
-            <p>{project.outcomeSummary || project.highlights?.[0]}</p>
-          </div>
-        </div>
+        <p className="project-card-desc">
+          {project.shortDescription}
+        </p>
 
         {showFullHighlights && project.highlights?.length > 0 && (
           <ul className="project-highlights-list">
@@ -142,7 +135,7 @@ export default function ProjectCard({
           </ul>
         )}
 
-        {/* Scannable Tech Stack Pills */}
+        {/* Technologies Used */}
         <div className="project-tech-row">
           {project.technologies.map((tech) => (
             <button
@@ -198,9 +191,9 @@ export default function ProjectCard({
           <Link
             to={`/projects/${project.id}`}
             className="btn-case-study"
-            aria-label={`Explore case study for ${project.title}`}
+            aria-label={`Read more about ${project.title}`}
           >
-            <span>Case Study</span>
+            <span>Read More</span>
             <span className="case-study-arrow" aria-hidden="true">→</span>
           </Link>
         </div>

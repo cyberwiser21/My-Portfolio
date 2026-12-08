@@ -9,6 +9,7 @@ export default function Avatar({
   alt = 'Tejas Patil',
   size = 156,
   showStatusDot = true,
+  loading = 'eager',
   className = '',
   style = {}
 }) {
@@ -30,9 +31,12 @@ export default function Avatar({
               <img
                 src={src}
                 alt={alt}
+                width={size}
+                height={size}
                 onError={() => setImgFailed(true)}
                 className="avatar-img"
-                loading="eager"
+                loading={loading}
+                decoding="async"
               />
             ) : (
               <div

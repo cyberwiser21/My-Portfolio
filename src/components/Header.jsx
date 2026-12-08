@@ -1,53 +1,158 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { personalInfo } from '../data/portfolioData';
 import './Header.css';
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'education', label: 'Education' },
+  { id: 'contact', label: 'Contact' }
+];
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  const toggleMenu = () => {
-    setMobileMenuOpen((prev) => !prev);
-  };
+  const toggleMenu = () => setMobileMenuOpen((prev) => !prev);
+  const closeMenu = () => setMobileMenuOpen(false);
 
-  const closeMenu = () => {
-    setMobileMenuOpen(false);
-  };
+  // Sync active indicator with route on subpages, or scroll position on Home
+  useEffect(() => {
+    const path = location.pathname;
+    if (path !== '/') {
+      if (path.startsWith('/projects')) setActiveSection('projects');
+      else if (path.startsWith('/about')) setActiveSection('about');
+      else if (path.startsWith('/contact')) setActiveSection('contact');
+      else setActiveSection('');
+      return;
+    }
 
-  // Close mobile menu on Escape key press
+    let rafId = null;
+    const updateActiveFromScroll = () => {
+      rafId = null;
+      const scrollTop = window.scrollY;
+      setScrolled(scrollTop > 16);
+
+      if (scrollTop < 120) {
+        setActiveSection('home');
+        return;
+      }
+
+      // Near bottom of page -> highlight contact
+      if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 60) {
+        setActiveSection('contact');
+        return;
+      }
+
+      const offset = 150;
+      let current = 'home';
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el) {
+          const top = el.getBoundingClientRect().top;
+          if (top <= offset) {
+            current = item.id;
+          }
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateActiveFromScroll);
+      }
+    };
+
+    updateActiveFromScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [location.pathname]);
+
+  // Track subtle header border elevation on subpages too
+  useEffect(() => {
+    if (location.pathname === '/') return;
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [location.pathname]);
+
+  // Close mobile menu on Escape key press or desktop resize
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && mobileMenuOpen) {
         closeMenu();
       }
     };
+    const handleResize = () => {
+      if (window.innerWidth > 920 && mobileMenuOpen) {
+        closeMenu();
+      }
+    };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [mobileMenuOpen]);
 
   // Prevent background scroll when mobile menu is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
   }, [mobileMenuOpen]);
 
+  const handleNavClick = (e, sectionId) => {
+    e.preventDefault();
+    closeMenu();
+
+    if (location.pathname === '/') {
+      setActiveSection(sectionId);
+      if (sectionId === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.history.replaceState(null, '', '/');
+        return;
+      }
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.history.replaceState(null, '', `/#${sectionId}`);
+      }
+    } else {
+      navigate(sectionId === 'home' ? '/' : `/#${sectionId}`);
+    }
+  };
+
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="container header-inner">
-          <Link to="/" className="brand-logo" onClick={closeMenu}>
+          <Link
+            to="/"
+            className="brand-logo"
+            onClick={(e) => handleNavClick(e, 'home')}
+          >
             <span className="brand-avatar-wrap" aria-hidden="true">
               {!avatarError ? (
                 <img
                   src={personalInfo.avatarUrl || '/Tejas_Patil.jpeg'}
                   alt=""
+                  width={32}
+                  height={32}
                   className="brand-avatar-img"
                   onError={() => setAvatarError(true)}
                 />
@@ -60,54 +165,23 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav>
+          <nav aria-label="Primary Navigation">
             <ul className={`nav-menu ${mobileMenuOpen ? 'mobile-open' : ''}`}>
-              <li>
-                <NavLink 
-                  to="/" 
-                  className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}
-                  onClick={closeMenu}
-                  end
-                >
-                  Home
-                </NavLink>
-              </li>
-              <li>
-                <NavLink 
-                  to="/about" 
-                  className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}
-                  onClick={closeMenu}
-                >
-                  About
-                </NavLink>
-              </li>
-              <li>
-                <NavLink 
-                  to="/projects" 
-                  className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}
-                  onClick={closeMenu}
-                >
-                  Projects
-                </NavLink>
-              </li>
-              <li>
-                <NavLink 
-                  to="/services" 
-                  className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}
-                  onClick={closeMenu}
-                >
-                  Services
-                </NavLink>
-              </li>
-              <li>
-                <NavLink 
-                  to="/contact" 
-                  className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}
-                  onClick={closeMenu}
-                >
-                  Contact
-                </NavLink>
-              </li>
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={item.id === 'home' ? '/' : `/#${item.id}`}
+                      className={`nav-link ${isActive ? 'active' : ''}`}
+                      onClick={(e) => handleNavClick(e, item.id)}
+                      aria-current={isActive ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
@@ -141,10 +215,10 @@ export default function Header() {
               </a>
             </div>
 
-            {/* Phase 4: Animated Mobile Hamburger Toggle Button */}
-            <button 
+            <button
+              type="button"
               className={`mobile-menu-btn ${mobileMenuOpen ? 'open' : ''}`}
-              onClick={toggleMenu} 
+              onClick={toggleMenu}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -156,9 +230,8 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile Drawer Backdrop Overlay */}
       {mobileMenuOpen && (
-        <div 
+        <div
           className="mobile-backdrop"
           onClick={closeMenu}
           aria-hidden="true"
